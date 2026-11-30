@@ -68,6 +68,6 @@ Version policy: no DSH release is blocked by package metadata (`engines.dsh` and
 
 | Item        | Expectation                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------- |
-| dsh.pub | Listed; badge added after the listing was confirmed |
-| Directories | Automatic ones picked up; approved submissions made once and tracked in `.research/listings.md` (`50-listings.md`) |
+| Directories | All eligible manual routes included in the approval batch; approved submissions and corrections tracked once; live entries verified and retired routes removed from the reference ([50-listings.md](../50-listings.md)) |
+| Listing badges | Point to confirmed live entries; proposed changes to both READMEs approved |
 | Local tools | `gh` logged in, pnpm, an isolated DSH CLI from `pnpm dev:cli` (or `DSH_BIN`; see `installing.md`); `npm login` only for the first publish; `red` CLI optional |

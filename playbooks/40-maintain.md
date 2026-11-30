@@ -20,7 +20,7 @@ Dependabot opens weekly grouped PRs for GitHub Actions (pinned by SHA) and npm d
 
 ## Directory listings and badges
 
-Submitting to plugin directories, following up, and adding listing badges are covered in [50-listings.md](50-listings.md). Re-check listings after a rename, a repository move, or a change to the install command.
+Use [50-listings.md](50-listings.md) to check affected live listings after a rename, repository move, or change to the description or install command. Reuse the existing tracker and review paused routes only when their recorded trigger occurs.
 
 ## Keeping GitHub and npm in sync
 

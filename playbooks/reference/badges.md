@@ -32,13 +32,13 @@ Two rows, separated by a blank line.
 
 | Directory                  | Markdown                                                                                                                                                                                  |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| dsh.pub                    | `[![dsh.pub registry status](https://dsh.pub/api/badges/<owner>/<name>.svg)](https://dsh.pub/en/plugins/?q=<owner>%2F<name>)`                                                            |
-| DSH Market                 | `[![Listed on DSH Market](https://raw.githubusercontent.com/2BingLing/dsh-market/master/assets/readme/badge-listed-en.svg)](https://dsh.market/?q=<owner>%2F<name>)`                     |
+| dsh.pub                    | `[![dsh.pub registry status](https://dsh.pub/api/badges/<owner>/<repo>.svg)](https://dsh.pub/en/plugins/<slug>/)` (use the confirmed detail URL)                                             |
+| DSH Market                 | `[![Listed on DSH Market](https://raw.githubusercontent.com/2BingLing/dsh-market/master/assets/readme/badge-listed-en.svg)](https://dsh.market/?plugin=<owner>%2F<repo>)`                    |
 | dsh-plugin.org             | `[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/<owner>/<name>)`                                                                 |
-| Awesome DSH Plugin         | `[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)` (official snippet; links to the directory)                                            |
+| Awesome DSH Plugin         | `[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com/p/<owner>/<repo>/)` (use the confirmed detail URL)                                       |
 | dsh-xray                   | `[![dsh-xray](https://img.shields.io/endpoint?url=https%3A%2F%2Funstone.github.io%2Fdsh-xray%2Fbadge%2F<owner>__<name>.json)](https://unstone.github.io/dsh-xray/p/<owner>__<name>.html)` |
 | DeepSeek Harness Plugins   | `[![DeepSeek Harness Plugin](https://deepseekharnessplugins.com/api/badge/<owner>/<name>)](https://deepseekharnessplugins.com/plugins/<owner>/<name>)`                                   |
-| dshplugin.me               | `[![dshplugin.me](https://dshplugin.me/badge.svg)](https://dshplugin.me)` (check the site for a per-plugin link)                                                                          |
+| dshplugin.dev              | `[![Listed on dshplugin.dev](https://dshplugin.dev/badges/<slug>.svg)](https://dshplugin.dev/plugins/<slug>)` (use the slug from the live detail URL)                                    |
 
 dsh-xray shows an automated capability analysis. It is not a quality or security endorsement; do not describe it as one.
 
