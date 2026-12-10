@@ -12,7 +12,7 @@ Reference for the badge block at the top of `README.md` (Chinese) and `README.en
 6. **Check that each image renders:** `curl -sIL "<image url>"` returns `200` with an image content type.
 7. shields.io static badges use `-` as a separator: write a `-` inside a value as `--` and `_` as `__` (for example `release-v0.1.5--rc.2-blue`).
 
-The template does not gate installation by DSH version, so it has no DSH version badge. Add one only when a plugin deliberately declares a version boundary; never use a tested version badge to imply a compatibility limit.
+The template states its DSH version range in the installation instructions. Add one only when a plugin deliberately declares a version boundary; never use a tested version badge to imply a compatibility limit.
 
 ## Layout
 

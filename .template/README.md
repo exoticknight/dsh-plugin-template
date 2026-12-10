@@ -24,7 +24,7 @@ TODO：一句话说明插件为用户做什么（与 package.json description �
 
 ## 安装
 
-模板不声明 DSH 安装版本门槛；插件使用的 API 是否可用，请以兼容性记录中的实际验证为准。使用 `{{DSH_PROFILE}}` profile。
+需要 DSH 0.2.2 系列从 rc.5 起，0.2.3 及后续版本从 0.2.3-alpha.4 起；Node.js `^24.22.3 || >=26.13.1`。使用 `{{DSH_PROFILE}}` profile。
 
 <!-- npm:start -->
 

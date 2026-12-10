@@ -56,7 +56,7 @@ if (!name.startsWith('dsh-'))
 if (!args.owner) fail('--owner (GitHub user or organization) is required.')
 if (!/^[A-Za-z0-9](?:-?[A-Za-z0-9])*$/.test(args.owner))
   fail(`--owner ${args.owner} is not a GitHub user or organization name.`)
-console.log('DSH compatibility: unrestricted; development prefers stable and falls back to the latest prerelease.')
+console.log(`DSH compatibility: ${pkg.engines.dsh}`)
 
 const hostOnly = Boolean(args['host-only'])
 const title =
@@ -155,9 +155,6 @@ const nextPkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'), (_, value) =>
 )
 nextPkg.version = '0.1.0'
 nextPkg.config = { ...nextPkg.config, dshVersion: 'stable' }
-nextPkg.engines = { ...nextPkg.engines, dsh: '*' }
-nextPkg.peerDependencies = { ...nextPkg.peerDependencies, '@deepseek-ai/dsh': '*' }
-nextPkg.peerDependenciesMeta = { ...nextPkg.peerDependenciesMeta, '@deepseek-ai/dsh': { optional: true } }
 delete nextPkg.scripts.init
 // The token pass renamed the template; restore its credit.
 nextPkg.template = pkg.template

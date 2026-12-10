@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import semver from 'semver'
 import { spawnSync } from 'node:child_process'
 
@@ -8,14 +9,17 @@ export const DEFAULT_DSH_SELECTOR = 'stable'
 export function latestDshVersion({
   getVersions = readPublishedVersions,
 } = {}) {
-  const versions = getVersions()
+  const { engines } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  const versions = getVersions().filter(version =>
+    semver.satisfies(version, engines.dsh, { includePrerelease: true }),
+  )
   const stable = semver.maxSatisfying(versions, '*')
   if (stable) return { version: stable, channel: 'stable' }
 
   const prerelease = semver.maxSatisfying(versions, '*', { includePrerelease: true })
   if (prerelease) return { version: prerelease, channel: 'prerelease' }
 
-  throw new Error('No @deepseek-ai/dsh version is published on npm.')
+  throw new Error(`No @deepseek-ai/dsh version on npm matches ${engines.dsh}.`)
 }
 
 function readPublishedVersions() {

@@ -55,7 +55,7 @@ flowchart LR
 
 **🚀 一个 tag 完成发布**
 
-- CI 覆盖 Ubuntu / Windows × Node 22.19 / 24
+- CI 覆盖 Ubuntu / Windows × Node 24.22.3 / 26.13.1
 - npm Trusted Publishing，并自动创建 GitHub Release：按 PR 标签分类变更、标注贡献者，可附加版本重点与升级说明
 - 预发布版本自动走 npm `next` 通道；每一步都能安全重跑
 - 也可以只发布到 GitHub（`--no-npm`）
@@ -96,9 +96,9 @@ flowchart LR
 
 **手动复制，再交给 agent。** 点击上方的 **Use this template**（或 clone 仓库），用 agent 打开后说「初始化这个插件」。
 
-初始化不会设置 DSH 版本门槛：模板的 `engines.dsh` 和可选 DSH host peer 都是 `*`。DSH 使用 `engines.dsh` 判断版本兼容；只有未声明该字段时才回退检查 host peer。本地 `pnpm dev:cli` 优先安装 npm 上最新的稳定版；如果尚无稳定版，就安装最高 SemVer 的预发布版，不依赖可能滞后的 `latest` 标签。插件实际可用性仍取决于它使用的 DSH API，请记录并查看兼容性验证结果。
+初始化后沿用模板的版本要求：DSH 0.2.2 系列从 rc.5 起，0.2.3 及后续版本从 0.2.3-alpha.4 起。本地 `pnpm dev:cli` 在支持范围内优先安装 npm 上最新的稳定版；如果尚无稳定版，就安装最高 SemVer 的预发布版，不依赖可能滞后的 `latest` 标签。插件实际可用性仍取决于它使用的 DSH API，请记录并查看兼容性验证结果。
 
-**完全手动。** 环境要求：Node.js `^22.19.0 || >=24`、pnpm、git、已登录的 GitHub CLI；本地测试需要 DSH CLI。
+**完全手动。** 环境要求：Node.js `^24.22.3 || >=26.13.1`、pnpm、git、已登录的 GitHub CLI；本地测试需要 DSH CLI。
 
 ```sh
 pnpm install

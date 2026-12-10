@@ -24,7 +24,7 @@
 
 ## Install
 
-No DSH version floor is declared in package metadata; feature compatibility depends on the DSH APIs in use. See the verification record. Use a `{{DSH_PROFILE}}` profile.
+Requires DSH 0.2.2 from rc.5 onward, or 0.2.3-alpha.4 and later and Node.js `^24.22.3 || >=26.13.1`. Use a `{{DSH_PROFILE}}` profile.
 
 <!-- npm:start -->
 

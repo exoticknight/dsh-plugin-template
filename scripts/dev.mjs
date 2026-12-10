@@ -1,7 +1,7 @@
 // Development install: this checkout, linked into the isolated DSH home
 // `.dsh-dev/` inside the repository. Your daily DSH home is never touched.
 //
-//   node scripts/dev.mjs cli            install latest stable DSH, or latest prerelease if needed
+//   node scripts/dev.mjs cli            install latest compatible stable DSH, or latest prerelease if needed
 //   node scripts/dev.mjs install        link this checkout into .dsh-dev
 //   node scripts/dev.mjs start          install, then start the web profile on a free port
 //   node scripts/dev.mjs run <args...>  run any dsh command against .dsh-dev
@@ -47,7 +47,7 @@ if (command === 'clean') {
 if (command === 'cli') {
   if (rest.length) {
     console.error(
-      'dev: pnpm dev:cli selects latest stable DSH, or the latest prerelease when no stable exists; pass no version.',
+      'dev: pnpm dev:cli selects latest compatible stable DSH, or the latest prerelease when no compatible stable exists; pass no version.',
     )
     process.exit(1)
   }
@@ -64,8 +64,8 @@ if (command === 'cli') {
   const { version, channel } = selection
   console.log(
     channel === 'stable'
-      ? `Installing latest stable DSH ${version} into ${cliDir}.`
-      : `No stable DSH release is published; installing newest prerelease ${version} into ${cliDir}.`,
+      ? `Installing latest compatible stable DSH ${version} into ${cliDir}.`
+      : `No compatible stable DSH release is published; installing newest prerelease ${version} into ${cliDir}.`,
   )
   // npm, not pnpm: .dsh-cli is a standalone tool directory outside this
   // workspace. No install scripts run; DSH works without them.

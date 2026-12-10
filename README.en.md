@@ -55,7 +55,7 @@ Each step has a [playbook](playbooks/) with its goal, preconditions, commands to
 
 **🚀 Release with one tag**
 
-- CI on Ubuntu / Windows × Node 22.19 / 24
+- CI on Ubuntu / Windows × Node 24.22.3 / 26.13.1
 - npm Trusted Publishing, plus GitHub Release notes grouped by PR labels with contributor attribution and optional highlights or upgrade instructions
 - Prereleases go to npm `next`; every step is safe to re-run
 - GitHub-only distribution with `--no-npm`
@@ -96,9 +96,9 @@ The agent does everything else.
 
 **Copy, then an agent.** Click **Use this template** above (or clone the repository), open it with your agent and say _"initialize this plugin"_.
 
-Initialization declares no DSH version gate: `engines.dsh` and the optional DSH host peer are both `*`. DSH checks `engines.dsh` for compatibility and falls back to the host peer only when that field is absent. For local development, `pnpm dev:cli` prefers the newest stable npm release; if none is published, it installs the highest available prerelease SemVer instead of trusting a potentially stale `latest` tag. Actual plugin compatibility still depends on the DSH APIs it uses, so record and consult the verification results.
+Generated plugins require DSH 0.2.2 from rc.5 onward, or 0.2.3-alpha.4 and later. For local development, `pnpm dev:cli` prefers the newest compatible stable npm release; if none is published, it installs the highest available prerelease SemVer instead of trusting a potentially stale `latest` tag. Actual plugin compatibility still depends on the DSH APIs it uses, so record and consult the verification results.
 
-**Fully manual.** Requirements: Node.js `^22.19.0 || >=24`, pnpm, git, a logged-in GitHub CLI; a DSH CLI for local testing.
+**Fully manual.** Requirements: Node.js `^24.22.3 || >=26.13.1`, pnpm, git, a logged-in GitHub CLI; a DSH CLI for local testing.
 
 ```sh
 pnpm install

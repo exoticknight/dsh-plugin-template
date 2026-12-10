@@ -4,7 +4,7 @@ Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`:
 
 ```
 gate (tag == v<package.json version>, metadata, no placeholders)
-  → ci (full matrix: ubuntu/windows × Node 22.19/24)
+  → ci (full matrix: ubuntu/windows × Node 24.22.3/26.13.1)
   → npm (OIDC Trusted Publishing; skipped if the version is already on npm or NPM_PUBLISH=false)
   → github-release (auto-generated notes + optional introduction; GitHub adds the source archives)
 ```

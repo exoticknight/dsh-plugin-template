@@ -14,11 +14,11 @@ test('the newest stable release is preferred, with the newest prerelease as fall
     getVersions: () => ['0.9.0', '1.1.0-rc.1', '1.0.0', '1.0.1-alpha.1'],
   }), { version: '1.0.0', channel: 'stable' })
   assert.deepEqual(latestDshVersion({
-    getVersions: () => ['0.2.1-rc.2', '0.2.1-rc.4', '0.2.1-alpha.5'],
-  }), { version: '0.2.1-rc.4', channel: 'prerelease' })
+    getVersions: () => ['0.2.1', '0.2.2-rc.5', '0.2.3-alpha.3'],
+  }), { version: '0.2.2-rc.5', channel: 'prerelease' })
   assert.throws(
     () => latestDshVersion({ getVersions: () => [] }),
-    /No @deepseek-ai\/dsh version is published/,
+    /No @deepseek-ai\/dsh version on npm matches/,
   )
 })
 
@@ -42,25 +42,24 @@ function fixture(t) {
   }
 }
 
+const template = JSON.parse(fs.readFileSync('package.json', 'utf8'))
 const initialized = !fs.existsSync('scripts/init.mjs')
-test('init permits every DSH version and leaves isolated tools alone', { skip: initialized }, (t) => {
+test('init preserves the template admission range and leaves isolated tools alone', { skip: initialized }, (t) => {
   const f = fixture(t)
   const result = f.run()
   assert.equal(result.status, 0, result.stderr)
   const pkg = JSON.parse(f.read('package.json'))
   assert.equal(pkg.config.dshVersion, 'stable')
-  assert.equal(pkg.engines.dsh, '*')
-  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], '*')
+  assert.equal(pkg.engines.dsh, template.engines.dsh)
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], template.engines.dsh)
   assert.equal(pkg.peerDependenciesMeta['@deepseek-ai/dsh'].optional, true)
   assert.equal(f.read('.dsh-cli/untouched.md'), 'dsh-plugin-template')
   for (const file of ['README.md', 'README.en.md', 'docs/compatibility.md'])
     assert.doesNotMatch(f.read(file), /\{\{[A-Z_]+\}\}/, `${file} has a leftover placeholder`)
-  assert.match(f.read('README.md'), /不声明 DSH 安装版本门槛/)
-  assert.match(f.read('README.en.md'), /No DSH version floor is declared/)
+  assert.match(f.read('README.md'), /0\.2\.2.*rc\.5/)
+  assert.match(f.read('README.en.md'), /0\.2\.3-alpha\.4/)
   for (const file of ['README.md', 'README.en.md'])
     assert.doesNotMatch(f.read(file), /badge\/DSH-/)
-  assert.match(f.read('docs/compatibility.md'), /DSH install gate\s+\| None/)
-  assert.match(f.read('docs/compatibility.md'), /engines\.dsh: "\*"/)
   assert.equal(fs.existsSync(path.join(f.root, 'scripts/init.mjs')), false)
 })
 
@@ -69,8 +68,8 @@ test('host-only and no-npm work together without version flags', { skip: initial
   const result = f.run('--host-only', '--no-npm')
   assert.equal(result.status, 0, result.stderr)
   const pkg = JSON.parse(f.read('package.json'))
-  assert.equal(pkg.engines.dsh, '*')
-  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], '*')
+  assert.equal(pkg.engines.dsh, template.engines.dsh)
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh'], template.engines.dsh)
   assert.equal(pkg.dsh.client, undefined)
   assert.equal(pkg.exports['./client'], undefined)
   assert.doesNotMatch(f.read('README.en.md'), /From npm/)
@@ -91,5 +90,5 @@ test('dev:cli refuses a version override', () => {
     encoding: 'utf8',
   })
   assert.equal(result.status, 1)
-  assert.match(result.stderr, /latest stable DSH, or the latest prerelease when no stable exists/)
+  assert.match(result.stderr, /latest compatible stable DSH, or the latest prerelease when no compatible stable exists/)
 })

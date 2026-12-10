@@ -42,7 +42,7 @@ The scripts pick the DSH CLI in this order:
 
 `@deepseek-ai/dsh` is deliberately not a dev dependency: its dependencies have build scripts, which make every later `pnpm install` fail under pnpm 11, and CI would download all of DSH on every run.
 
-It is an optional host peer. Keep `autoInstallPeers: false` in `pnpm-workspace.yaml`: pnpm 11 can install even an optional peer automatically. The template sets both `engines.dsh` and this peer to `*`, leaving the runtime host with no DSH version gate. `pnpm dev:cli` resolves the newest stable SemVer release from npm, not the `latest` dist-tag; if no stable release exists, it installs the highest published prerelease instead. It errors only when npm cannot be queried or no valid version is published.
+It is an optional host peer. Keep `autoInstallPeers: false` in `pnpm-workspace.yaml`: pnpm 11 can install even an optional peer automatically. The template sets both `engines.dsh` and this peer to the same supported range. `pnpm dev:cli` resolves the newest compatible stable SemVer release from npm, not the `latest` dist-tag; if no compatible stable release exists, it installs the highest compatible prerelease instead. It errors only when npm cannot be queried or no compatible version is published.
 
 `pnpm smoke` confirms installation and merged configuration, not runtime activation. Start `pnpm dev` and check host and browser client behavior before marking a version verified.
 

@@ -26,8 +26,8 @@
   "type": "module",
   "packageManager": "pnpm@11.24.0",
   "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": "*"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-alpha.4"
   },
   "main": "./lib/index.js",
   "exports": {
@@ -90,7 +90,7 @@
     "dshVersion": "stable"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": "*"
+    "@deepseek-ai/dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-alpha.4"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": {
