@@ -80,11 +80,11 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.0.4",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "semver": "^7.8.6",
     "simple-git-hooks": "^2.14.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "config": {
     "dshVersion": "stable"
